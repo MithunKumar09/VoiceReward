@@ -1,0 +1,25 @@
+# Dependencies and build output
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+/supabase/.env
+/supabase/.temp/
+/supabase/.branches/
+
+# Generated media, browser profiles and probe output
+*.webm
+/tests/fixtures/generated/
+chrome-*/
+
+# Tooling
+npm-debug.log*
+.DS_Store
+.vercel

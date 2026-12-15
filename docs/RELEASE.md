@@ -14,6 +14,14 @@
 
 The evidence covers local and isolated test environments unless explicitly labeled hosted. Device interruption and a live midnight race remain unverified. English is the approved release fallback while Kannada awaits fluent review.
 
+## Hosted staging
+
+The [Vercel HTTPS staging build](https://voicereward.vercel.app) uses [application commit `db5d941`](https://github.com/MithunKumar09/VoiceReward/commit/db5d941e479efe0eb6bb6b44ca601d4d02eecbe5). The production-mode build passed on Vercel Node 24.x. The hosted database has all three migrations and 14 prompts. The initial checks verified an HTTP 200 home page, per-request CSP nonces, microphone restricted to the site, no server-secret or test CAPTCHA markers in seven client scripts, no private schema access through PostgREST and browser-role RPC denial. The hosted project had zero accounts and recordings at verification time.
+
+Anonymous signup and audio intake are closed. The operator needs to confirm the public contact and provider data preferences, configure production Turnstile, and install the server credential through the hosting dashboard. Complete the fresh-session hosted recording and erasure checks before sharing the URL for assessment.
+
+The release checks reran all 17 local browser steps with simulated microphone input and all 16 integration tests. The first integration attempt passed 7 of 16 during local Auth and Docker timeouts. The isolated retry passed 16 of 16, and cleanup preserved the two original rewards with zero stored audio. The hosted migration run verified application under Supabase's delegated migration login.
+
 ## Deployment
 
 Use the reviewed Supabase project and a Vercel Node.js 24.x build for the intended HTTPS origin. Apply the three versioned migrations and prompt seed. Expose `vr_api` through the Data API. Keep `vr_private` out of the exposed schemas. Confirm that browser roles have no access to the three RPCs or private data. Configure anonymous Auth with production Cloudflare Turnstile, matching the widget hostname and Supabase secret. Load server secrets through the providers’ environment settings.

@@ -4,7 +4,7 @@ VoiceReward is a speaking-practice demo for adults. Answer the daily prompt in a
 
 **Reviewer access**
 
-The app is available for local evaluation. See the [engineering explainer](docs/EXPLAINER.md), [verification and operations](docs/RELEASE.md), and [AI assistance disclosure](AI_USAGE.md).
+The [hosted staging build](https://voicereward.vercel.app) is live with anonymous signup and audio intake closed while production privacy and CAPTCHA settings are pending. The instructions below support a full local evaluation. See the [engineering explainer](docs/EXPLAINER.md), [verification and operations](docs/RELEASE.md), and [AI assistance disclosure](AI_USAGE.md).
 
 ## Screens
 
